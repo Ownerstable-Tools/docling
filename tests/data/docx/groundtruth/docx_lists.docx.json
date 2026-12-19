@@ -1,10 +1,10 @@
 {
   "schema_name": "DoclingDocument",
-  "version": "1.10.0",
+  "version": "1.12.0",
   "name": "docx_lists",
   "origin": {
     "mimetype": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "binary_hash": 3929171338294676296,
+    "binary_hash": 10757828437436753757,
     "filename": "docx_lists.docx"
   },
   "furniture": {
@@ -78,6 +78,9 @@
         },
         {
           "$ref": "#/texts/93"
+        },
+        {
+          "$ref": "#/texts/99"
         }
       ],
       "content_layer": "body",
@@ -137,9 +140,6 @@
           "$ref": "#/texts/19"
         },
         {
-          "$ref": "#/groups/5"
-        },
-        {
           "$ref": "#/texts/23"
         }
       ],
@@ -150,7 +150,7 @@
     {
       "self_ref": "#/groups/5",
       "parent": {
-        "$ref": "#/groups/4"
+        "$ref": "#/texts/19"
       },
       "children": [
         {
@@ -177,9 +177,6 @@
           "$ref": "#/texts/26"
         },
         {
-          "$ref": "#/groups/7"
-        },
-        {
           "$ref": "#/texts/28"
         }
       ],
@@ -190,7 +187,7 @@
     {
       "self_ref": "#/groups/7",
       "parent": {
-        "$ref": "#/groups/6"
+        "$ref": "#/texts/26"
       },
       "children": [
         {
@@ -211,9 +208,6 @@
           "$ref": "#/texts/31"
         },
         {
-          "$ref": "#/groups/9"
-        },
-        {
           "$ref": "#/texts/34"
         }
       ],
@@ -224,14 +218,11 @@
     {
       "self_ref": "#/groups/9",
       "parent": {
-        "$ref": "#/groups/8"
+        "$ref": "#/texts/31"
       },
       "children": [
         {
           "$ref": "#/texts/32"
-        },
-        {
-          "$ref": "#/groups/10"
         }
       ],
       "content_layer": "body",
@@ -241,7 +232,7 @@
     {
       "self_ref": "#/groups/10",
       "parent": {
-        "$ref": "#/groups/9"
+        "$ref": "#/texts/32"
       },
       "children": [
         {
@@ -265,9 +256,6 @@
           "$ref": "#/texts/38"
         },
         {
-          "$ref": "#/groups/12"
-        },
-        {
           "$ref": "#/texts/42"
         }
       ],
@@ -278,7 +266,7 @@
     {
       "self_ref": "#/groups/12",
       "parent": {
-        "$ref": "#/groups/11"
+        "$ref": "#/texts/38"
       },
       "children": [
         {
@@ -286,9 +274,6 @@
         },
         {
           "$ref": "#/texts/40"
-        },
-        {
-          "$ref": "#/groups/13"
         }
       ],
       "content_layer": "body",
@@ -298,7 +283,7 @@
     {
       "self_ref": "#/groups/13",
       "parent": {
-        "$ref": "#/groups/12"
+        "$ref": "#/texts/40"
       },
       "children": [
         {
@@ -376,9 +361,6 @@
           "$ref": "#/texts/59"
         },
         {
-          "$ref": "#/groups/18"
-        },
-        {
           "$ref": "#/texts/62"
         }
       ],
@@ -389,7 +371,7 @@
     {
       "self_ref": "#/groups/18",
       "parent": {
-        "$ref": "#/groups/17"
+        "$ref": "#/texts/59"
       },
       "children": [
         {
@@ -411,9 +393,6 @@
       "children": [
         {
           "$ref": "#/texts/66"
-        },
-        {
-          "$ref": "#/groups/20"
         }
       ],
       "content_layer": "body",
@@ -423,7 +402,7 @@
     {
       "self_ref": "#/groups/20",
       "parent": {
-        "$ref": "#/groups/19"
+        "$ref": "#/texts/66"
       },
       "children": [
         {
@@ -458,13 +437,7 @@
           "$ref": "#/texts/72"
         },
         {
-          "$ref": "#/groups/23"
-        },
-        {
           "$ref": "#/texts/78"
-        },
-        {
-          "$ref": "#/groups/25"
         }
       ],
       "content_layer": "body",
@@ -474,14 +447,11 @@
     {
       "self_ref": "#/groups/23",
       "parent": {
-        "$ref": "#/groups/22"
+        "$ref": "#/texts/72"
       },
       "children": [
         {
           "$ref": "#/texts/73"
-        },
-        {
-          "$ref": "#/groups/24"
         },
         {
           "$ref": "#/texts/77"
@@ -494,7 +464,7 @@
     {
       "self_ref": "#/groups/24",
       "parent": {
-        "$ref": "#/groups/23"
+        "$ref": "#/texts/73"
       },
       "children": [
         {
@@ -514,7 +484,7 @@
     {
       "self_ref": "#/groups/25",
       "parent": {
-        "$ref": "#/groups/22"
+        "$ref": "#/texts/78"
       },
       "children": [
         {
@@ -535,9 +505,6 @@
           "$ref": "#/texts/83"
         },
         {
-          "$ref": "#/groups/27"
-        },
-        {
           "$ref": "#/texts/86"
         }
       ],
@@ -548,7 +515,7 @@
     {
       "self_ref": "#/groups/27",
       "parent": {
-        "$ref": "#/groups/26"
+        "$ref": "#/texts/83"
       },
       "children": [
         {
@@ -572,9 +539,6 @@
           "$ref": "#/texts/89"
         },
         {
-          "$ref": "#/groups/29"
-        },
-        {
           "$ref": "#/texts/91"
         }
       ],
@@ -585,7 +549,7 @@
     {
       "self_ref": "#/groups/29",
       "parent": {
-        "$ref": "#/groups/28"
+        "$ref": "#/texts/89"
       },
       "children": [
         {
@@ -604,9 +568,6 @@
       "children": [
         {
           "$ref": "#/texts/94"
-        },
-        {
-          "$ref": "#/groups/31"
         }
       ],
       "content_layer": "body",
@@ -616,14 +577,11 @@
     {
       "self_ref": "#/groups/31",
       "parent": {
-        "$ref": "#/groups/30"
+        "$ref": "#/texts/94"
       },
       "children": [
         {
           "$ref": "#/texts/95"
-        },
-        {
-          "$ref": "#/groups/32"
         },
         {
           "$ref": "#/texts/97"
@@ -636,11 +594,59 @@
     {
       "self_ref": "#/groups/32",
       "parent": {
-        "$ref": "#/groups/31"
+        "$ref": "#/texts/95"
       },
       "children": [
         {
           "$ref": "#/texts/96"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/33",
+      "parent": {
+        "$ref": "#/texts/99"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/100"
+        },
+        {
+          "$ref": "#/texts/103"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/34",
+      "parent": {
+        "$ref": "#/texts/100"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/101"
+        },
+        {
+          "$ref": "#/texts/102"
+        }
+      ],
+      "content_layer": "body",
+      "name": "list",
+      "label": "list"
+    },
+    {
+      "self_ref": "#/groups/35",
+      "parent": {
+        "$ref": "#/texts/103"
+      },
+      "children": [
+        {
+          "$ref": "#/texts/104"
         }
       ],
       "content_layer": "body",
@@ -1006,7 +1012,11 @@
       "parent": {
         "$ref": "#/groups/4"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/5"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1143,7 +1153,11 @@
       "parent": {
         "$ref": "#/groups/6"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/7"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1238,7 +1252,11 @@
       "parent": {
         "$ref": "#/groups/8"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/9"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1259,7 +1277,11 @@
       "parent": {
         "$ref": "#/groups/9"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/10"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1378,7 +1400,11 @@
       "parent": {
         "$ref": "#/groups/11"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/12"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1420,7 +1446,11 @@
       "parent": {
         "$ref": "#/groups/12"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/13"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1785,7 +1815,11 @@
       "parent": {
         "$ref": "#/groups/17"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/18"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -1937,7 +1971,11 @@
       "parent": {
         "$ref": "#/groups/19"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/20"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2057,7 +2095,11 @@
       "parent": {
         "$ref": "#/groups/22"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/23"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2078,7 +2120,11 @@
       "parent": {
         "$ref": "#/groups/23"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/24"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2183,7 +2229,11 @@
       "parent": {
         "$ref": "#/groups/22"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/25"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2276,7 +2326,11 @@
       "parent": {
         "$ref": "#/groups/26"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/27"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2392,7 +2446,11 @@
       "parent": {
         "$ref": "#/groups/28"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/29"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2470,6 +2528,9 @@
       "children": [
         {
           "$ref": "#/groups/30"
+        },
+        {
+          "$ref": "#/texts/98"
         }
       ],
       "content_layer": "body",
@@ -2484,7 +2545,11 @@
       "parent": {
         "$ref": "#/groups/30"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/31"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2505,7 +2570,11 @@
       "parent": {
         "$ref": "#/groups/31"
       },
-      "children": [],
+      "children": [
+        {
+          "$ref": "#/groups/32"
+        }
+      ],
       "content_layer": "body",
       "label": "list_item",
       "prov": [],
@@ -2562,6 +2631,148 @@
       },
       "enumerated": true,
       "marker": "1.2."
+    },
+    {
+      "self_ref": "#/texts/98",
+      "parent": {
+        "$ref": "#/texts/93"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "text",
+      "prov": [],
+      "orig": "",
+      "text": ""
+    },
+    {
+      "self_ref": "#/texts/99",
+      "parent": {
+        "$ref": "#/groups/1"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/33"
+        }
+      ],
+      "content_layer": "body",
+      "label": "section_header",
+      "prov": [],
+      "orig": "Test 13: Nested list items separated by empty paragraphs",
+      "text": "Test 13: Nested list items separated by empty paragraphs",
+      "level": 3
+    },
+    {
+      "self_ref": "#/texts/100",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/34"
+        }
+      ],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Prepare the site",
+      "text": "Prepare the site",
+      "formatting": {
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "script": "baseline"
+      },
+      "enumerated": true,
+      "marker": "1."
+    },
+    {
+      "self_ref": "#/texts/101",
+      "parent": {
+        "$ref": "#/groups/34"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Clear debris",
+      "text": "Clear debris",
+      "formatting": {
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "script": "baseline"
+      },
+      "enumerated": true,
+      "marker": "1.1."
+    },
+    {
+      "self_ref": "#/texts/102",
+      "parent": {
+        "$ref": "#/groups/34"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Level the ground",
+      "text": "Level the ground",
+      "formatting": {
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "script": "baseline"
+      },
+      "enumerated": true,
+      "marker": "1.2."
+    },
+    {
+      "self_ref": "#/texts/103",
+      "parent": {
+        "$ref": "#/groups/33"
+      },
+      "children": [
+        {
+          "$ref": "#/groups/35"
+        }
+      ],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Install the inverter",
+      "text": "Install the inverter",
+      "formatting": {
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "script": "baseline"
+      },
+      "enumerated": true,
+      "marker": "2."
+    },
+    {
+      "self_ref": "#/texts/104",
+      "parent": {
+        "$ref": "#/groups/35"
+      },
+      "children": [],
+      "content_layer": "body",
+      "label": "list_item",
+      "prov": [],
+      "orig": "Mount the bracket",
+      "text": "Mount the bracket",
+      "formatting": {
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "script": "baseline"
+      },
+      "enumerated": true,
+      "marker": "2.1."
     }
   ],
   "pictures": [],

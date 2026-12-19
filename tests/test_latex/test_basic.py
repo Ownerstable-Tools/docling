@@ -5,7 +5,8 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
-from docling_core.types.doc import DocItemLabel, GroupLabel
+from docling_core.transforms.serializer.latex import LaTeXParams
+from docling_core.types.doc import ContentLayer, DocItemLabel, GroupLabel
 
 from docling.backend.latex_backend import LatexDocumentBackend
 from docling.datamodel.backend_options import LatexBackendOptions
@@ -15,6 +16,7 @@ from docling.document_converter import DocumentConverter, LatexFormatOption
 
 from ..test_data_gen_flag import GEN_TEST_DATA
 from ..verify_utils import verify_document, verify_export
+from .latex_serializer import SourceLaTeXDocSerializer, SourceLaTeXInlineSerializer
 
 GENERATE = GEN_TEST_DATA
 LATEX_DATA_DIR = Path("./tests/data/latex/sources/")
@@ -40,7 +42,12 @@ def test_latex_basic_conversion():
     assert len(doc.texts) > 0
     # Check structure
     headers = [t for t in doc.texts if t.label == DocItemLabel.SECTION_HEADER]
-    paragraphs = [t for t in doc.texts if t.label != DocItemLabel.SECTION_HEADER]
+    paragraphs = [
+        t
+        for t in doc.texts
+        if t.content_layer == ContentLayer.BODY
+        and t.label != DocItemLabel.SECTION_HEADER
+    ]
 
     assert len(headers) == 1
     assert headers[0].text == "Introduction"
@@ -104,6 +111,48 @@ def test_latex_escaped_chars():
     # Should not have loose "%" newline
     assert "which is high" in full_text
     assert "$100" in full_text or "\\$100" in full_text
+
+
+def test_latex_ties_dashes_and_quotes():
+    # ~, --, ---, `` and '' are parsed as specials, not plain characters, and
+    # used to be dropped: "Fig.~1" became "Fig.1" and "1--5" became "15".
+    latex_content = b"""
+    \\documentclass{article}
+    \\begin{document}
+    See Fig.~1 on pages 1--5 --- or ``quoted'' text, !`Hola! ?`Qu\\'e?
+    Also \\textbf{pp.~2--3} and \\emph{Tab.~4}.
+    \\begin{tabular}{ll}
+    Fig.~1 & 1--5 \\\\
+    \\end{tabular}
+    \\end{document}
+    """
+    in_doc = InputDocument(
+        path_or_stream=BytesIO(latex_content),
+        format=InputFormat.LATEX,
+        backend=LatexDocumentBackend,
+        filename="test.tex",
+    )
+    backend = LatexDocumentBackend(in_doc=in_doc, path_or_stream=BytesIO(latex_content))
+    doc = backend.convert()
+
+    full_text = " ".join(t.text for t in doc.texts if t.label == DocItemLabel.TEXT)
+
+    assert "Fig. 1" in full_text
+    assert "pages 1\N{EN DASH}5" in full_text
+    assert "5 \N{EM DASH} or" in full_text
+    assert (
+        "\N{LEFT DOUBLE QUOTATION MARK}quoted\N{RIGHT DOUBLE QUOTATION MARK} text"
+        in full_text
+    )
+    assert (
+        "\N{INVERTED EXCLAMATION MARK}Hola! \N{INVERTED QUESTION MARK}Qu\N{LATIN SMALL LETTER E WITH ACUTE}?"
+        in full_text
+    )
+    # Macro arguments and table cells take another path to text.
+    assert "pp. 2\N{EN DASH}3" in full_text
+    assert "Tab. 4" in full_text
+    cells = [cell.text for cell in doc.tables[0].data.table_cells]
+    assert cells == ["Fig. 1", "1\N{EN DASH}5"]
 
 
 def test_latex_is_valid():
@@ -222,6 +271,30 @@ def test_e2e_latex_conversions(latex_paths):
         )
         assert verify_export(pred_itxt, str(gt_path) + ".itxt", generate=GENERATE), (
             f"Indented text export mismatch for {latex_path}"
+        )
+
+        pred_dclg = doc.export_to_doclang()
+        assert verify_export(pred_dclg, str(gt_path) + ".dclg", generate=GENERATE), (
+            f"DocLang export mismatch for {latex_path}"
+        )
+
+        pred_latex = (
+            SourceLaTeXDocSerializer(
+                doc=doc,
+                params=LaTeXParams(
+                    layers={ContentLayer.BODY, ContentLayer.FURNITURE},
+                    document_class="",
+                    packages=[],
+                    include_annotations=False,
+                    enable_chart_tables=False,
+                ),
+                inline_serializer=SourceLaTeXInlineSerializer(),
+            )
+            .serialize()
+            .text
+        )
+        assert verify_export(pred_latex, str(gt_path) + ".latex", generate=GENERATE), (
+            f"LaTeX export mismatch for {latex_path}"
         )
 
         assert verify_document(doc, str(gt_path) + ".json", GENERATE), (
